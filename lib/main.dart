@@ -56,17 +56,16 @@ class Validators {
   }
 
   static Map<String, bool> passwordRules(String v) => {
-        'Minimal 8 karakter': v.length >= 8,
-        'Huruf besar': RegExp(r'[A-Z]').hasMatch(v),
-        'Huruf kecil': RegExp(r'[a-z]').hasMatch(v),
-        'Angka': RegExp(r'\d').hasMatch(v),
-        'Simbol (!@#\$…)': RegExp(r'[^A-Za-z0-9]').hasMatch(v),
-      };
+    'Minimal 8 karakter': v.length >= 8,
+    'Huruf besar': RegExp(r'[A-Z]').hasMatch(v),
+    'Huruf kecil': RegExp(r'[a-z]').hasMatch(v),
+    'Angka': RegExp(r'\d').hasMatch(v),
+    'Simbol (!@#\$…)': RegExp(r'[^A-Za-z0-9]').hasMatch(v),
+  };
 
   static String? registerPassword(String? v) {
     if (v == null || v.isEmpty) return 'Kata sandi wajib diisi.';
-    final missing = passwordRules(v)
-        .entries
+    final missing = passwordRules(v).entries
         .where((e) => !e.value)
         .map((e) => e.key.toLowerCase())
         .toList();
@@ -117,8 +116,9 @@ class _AuthPageState extends State<AuthPage> {
                     children: [
                       Text(
                         _isLogin ? 'Masuk ke akun' : 'Buat akun baru',
-                        style: text.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                        style: text.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -188,9 +188,7 @@ class _LoginFormState extends State<LoginForm> {
 
     if (errs.isEmpty) {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => TodoPage(user: _email.text.trim()),
-        ),
+        MaterialPageRoute(builder: (_) => TodoPage(user: _email.text.trim())),
       );
     }
   }
@@ -287,9 +285,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
     if (errs.isEmpty) {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => TodoPage(user: _name.text.trim()),
-        ),
+        MaterialPageRoute(builder: (_) => TodoPage(user: _name.text.trim())),
       );
     }
   }
@@ -343,7 +339,8 @@ class _RegisterFormState extends State<RegisterForm> {
             spacing: 12,
             runSpacing: 4,
             children: [
-              for (final r in rules.entries) RuleItem(label: r.key, ok: r.value),
+              for (final r in rules.entries)
+                RuleItem(label: r.key, ok: r.value),
             ],
           ),
           const SizedBox(height: 16),
@@ -438,7 +435,9 @@ class _PasswordFieldState extends State<PasswordField> {
         border: const OutlineInputBorder(),
         suffixIcon: IconButton(
           tooltip: _hidden ? 'Lihat kata sandi' : 'Sembunyikan kata sandi',
-          icon: Icon(_hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+          icon: Icon(
+            _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          ),
           onPressed: () => setState(() => _hidden = !_hidden),
         ),
       ),
@@ -460,7 +459,11 @@ class RuleItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(ok ? Icons.check_circle : Icons.circle_outlined, size: 16, color: color),
+        Icon(
+          ok ? Icons.check_circle : Icons.circle_outlined,
+          size: 16,
+          color: color,
+        ),
         const SizedBox(width: 4),
         Text(label, style: TextStyle(fontSize: 12.5, color: color)),
       ],
@@ -651,7 +654,9 @@ class _TodoPageState extends State<TodoPage> {
                 Expanded(
                   child: _todos.isEmpty
                       ? const Center(
-                          child: Text('Belum ada tugas. Tambahkan satu di atas.'),
+                          child: Text(
+                            'Belum ada tugas. Tambahkan satu di atas.',
+                          ),
                         )
                       : ListView.builder(
                           itemCount: _todos.length,
@@ -665,8 +670,9 @@ class _TodoPageState extends State<TodoPage> {
                               title: Text(
                                 t.title,
                                 style: TextStyle(
-                                  decoration:
-                                      t.done ? TextDecoration.lineThrough : null,
+                                  decoration: t.done
+                                      ? TextDecoration.lineThrough
+                                      : null,
                                   color: t.done ? cs.outline : null,
                                 ),
                               ),
